@@ -1,0 +1,328 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * THELA & CO. design system — deep brown, copper, brass, terracotta.
+ * All colors are oklch tokens. Never hardcode colors in components.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-copper: var(--copper);
+  --color-brass: var(--brass);
+  --color-gold: var(--gold);
+  --color-terracotta: var(--terracotta);
+  --color-cocoa: var(--cocoa);
+  --color-umber: var(--umber);
+  --color-paper: var(--paper);
+  --color-paper-foreground: var(--paper-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-display: "Baloo 2", "Marcellus", serif;
+  --font-sans: "Karla", ui-sans-serif, system-ui, sans-serif;
+
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Surfaces */
+  --background: oklch(0.16 0.023 47);
+  --foreground: oklch(0.92 0.021 75);
+  --cocoa: oklch(0.22 0.03 48);
+  --umber: oklch(0.28 0.045 52);
+  --card: oklch(0.21 0.028 48);
+  --card-foreground: oklch(0.92 0.021 75);
+  --popover: oklch(0.19 0.026 48);
+  --popover-foreground: oklch(0.92 0.021 75);
+
+  /* Metals */
+  --copper: oklch(0.62 0.128 48);
+  --brass: oklch(0.75 0.108 78);
+  --gold: oklch(0.82 0.09 85);
+  --terracotta: oklch(0.55 0.125 40);
+
+  --primary: oklch(0.62 0.128 48);
+  --primary-foreground: oklch(0.15 0.02 47);
+  --secondary: oklch(0.26 0.036 50);
+  --secondary-foreground: oklch(0.9 0.03 78);
+  --muted: oklch(0.24 0.03 50);
+  --muted-foreground: oklch(0.72 0.033 72);
+  --accent: oklch(0.75 0.108 78);
+  --accent-foreground: oklch(0.16 0.023 47);
+  --destructive: oklch(0.55 0.19 28);
+  --destructive-foreground: oklch(0.96 0.01 80);
+
+  --border: oklch(0.36 0.05 52 / 55%);
+  --input: oklch(0.34 0.045 52 / 70%);
+  --ring: oklch(0.62 0.128 48);
+
+  /* Handmade paper */
+  --paper: oklch(0.9 0.032 82);
+  --paper-foreground: oklch(0.27 0.043 48);
+
+  --chart-1: oklch(0.62 0.128 48);
+  --chart-2: oklch(0.75 0.108 78);
+  --chart-3: oklch(0.55 0.125 40);
+  --chart-4: oklch(0.45 0.07 55);
+  --chart-5: oklch(0.82 0.09 85);
+
+  --sidebar: oklch(0.19 0.026 48);
+  --sidebar-foreground: oklch(0.92 0.021 75);
+  --sidebar-primary: oklch(0.62 0.128 48);
+  --sidebar-primary-foreground: oklch(0.15 0.02 47);
+  --sidebar-accent: oklch(0.26 0.036 50);
+  --sidebar-accent-foreground: oklch(0.92 0.021 75);
+  --sidebar-border: oklch(0.36 0.05 52 / 55%);
+  --sidebar-ring: oklch(0.62 0.128 48);
+
+  /* Composites */
+  --gradient-ember: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--terracotta) 90%, black),
+    var(--copper) 55%,
+    color-mix(in oklab, var(--brass) 80%, var(--copper))
+  );
+  --gradient-night: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--background) 20%, transparent),
+    color-mix(in oklab, var(--background) 92%, transparent) 65%,
+    var(--background)
+  );
+  --shadow-lantern: 0 0 90px -20px color-mix(in oklab, var(--brass) 55%, transparent);
+  --shadow-deep: 0 30px 60px -30px oklch(0 0 0 / 75%);
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The palette is intentionally single-theme (nocturnal); .dark mirrors :root. */
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+
+  ::selection {
+    background: color-mix(in oklab, var(--copper) 55%, transparent);
+    color: var(--foreground);
+  }
+}
+
+/* ---------- Textures & surfaces ---------- */
+
+@utility grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+}
+
+@utility paper-surface {
+  background-color: var(--paper);
+  color: var(--paper-foreground);
+  background-image:
+    radial-gradient(
+      circle at 20% 20%,
+      color-mix(in oklab, var(--terracotta) 12%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      color-mix(in oklab, var(--umber) 18%, transparent),
+      transparent 60%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23p)' opacity='0.35'/%3E%3C/svg%3E");
+}
+
+@utility warm-glass {
+  background: linear-gradient(
+    150deg,
+    color-mix(in oklab, var(--umber) 42%, transparent),
+    color-mix(in oklab, var(--cocoa) 55%, transparent)
+  );
+  backdrop-filter: blur(14px) saturate(120%);
+  border: 1px solid color-mix(in oklab, var(--brass) 22%, transparent);
+  box-shadow: var(--shadow-deep);
+}
+
+@utility organic-edge {
+  border-radius: 42% 58% 46% 54% / 52% 44% 56% 48%;
+}
+
+@utility wood-surface {
+  background-color: color-mix(in oklab, var(--terracotta) 55%, black);
+  background-image:
+    linear-gradient(
+      100deg,
+      color-mix(in oklab, var(--copper) 32%, transparent),
+      transparent 45%,
+      color-mix(in oklab, black 25%, transparent)
+    ),
+    repeating-linear-gradient(
+      92deg,
+      color-mix(in oklab, black 14%, transparent) 0 2px,
+      transparent 2px 9px
+    );
+  box-shadow:
+    inset 0 0 0 2px color-mix(in oklab, var(--brass) 28%, transparent),
+    var(--shadow-deep),
+    0 0 70px -18px color-mix(in oklab, var(--brass) 60%, transparent);
+}
+
+@utility dock-curve {
+  border-radius: 50% 50% 0 0 / 62px 62px 0 0;
+}
+
+
+@utility copper-rule {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--copper) 70%, transparent),
+    color-mix(in oklab, var(--brass) 80%, transparent),
+    color-mix(in oklab, var(--copper) 70%, transparent),
+    transparent
+  );
+}
+
+@utility text-ember {
+  background: var(--gradient-ember);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes lantern-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(-14px) rotate(1.5deg);
+    opacity: 1;
+  }
+}
+
+@keyframes ember-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes warli-walk {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility animate-lantern {
+  animation: lantern-float 7s var(--ease-silk) infinite;
+}
+
+@utility animate-ember {
+  animation: ember-pulse 5s ease-in-out infinite;
+}
+
+@utility animate-warli-walk {
+  animation: warli-walk 60s linear infinite;
+}
+
+@utility reveal-hidden {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+@utility reveal-shown {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.9s var(--ease-silk),
+    transform 0.9s var(--ease-silk);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
